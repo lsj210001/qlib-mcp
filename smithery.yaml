@@ -1,0 +1,27 @@
+# Smithery configuration file
+# https://smithery.ai/docs/build/project-config/smithery-yaml
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      data_path:
+        type: string
+        description: "本地 Qlib 数据目录路径，例如 ~/.qlib/qlib_data/cn_data"
+        default: "~/.qlib/qlib_data/cn_data"
+      region:
+        type: string
+        description: "市场区域：cn（A 股）或 us（美股）"
+        enum: ["cn", "us"]
+        default: "cn"
+    required: []
+  commandFunction: |-
+    (config) => ({
+      "command": "python",
+      "args": ["-m", "qlib_mcp.server"],
+      "env": {
+        "QLIB_DATA_PATH": config.data_path || "~/.qlib/qlib_data/cn_data",
+        "QLIB_REGION": config.region || "cn"
+      }
+    })
